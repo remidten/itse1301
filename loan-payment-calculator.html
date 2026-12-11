@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loan Payment Calculator | Remi Teniente</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a class="logo" href="index.html">RT. / Remi Teniente</a>
+      <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <p><a href="projects.html#coding">&larr; Back to all projects</a></p>
+        <p class="tag">JAVA PROJECT</p>
+        <h1>Loan Payment Calculator</h1>
+        <p>This Java program asks for a monthly interest rate, a loan amount and a number of payments. It then calculates monthly payments, total repayment and interest paid.</p>
+        <a class="button" href="projects/java/InterestRate.java" download>Download source code</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="container card-grid">
+        <article class="card">
+          <h2>What I practiced</h2>
+          <ul>
+            <li>Input with Scanner</li>
+            <li>Math.pow() to calculate payments</li>
+            <li>printf() to format amounts</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Run it on a computer</h2>
+          <p>GitHub Pages can show the program but cannot run Java or Python.</p>
+          <p>Save the source file and use these commands in a terminal:</p>
+          <pre><code>javac InterestRate.java
+java InterestRate</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>My original code</h2>
+        <p>File: <strong>InterestRate.java</strong></p>
+        <pre tabindex="0"><code>//Programmer Name: Remi Teniente
+//Project Name: Calculating Loan Payments
+//Summary: Using the formula given I will calculate the interest of a fixed loan
+import java.util.Scanner;
+public class InterestRate{
+    public static void main(String[] args) {
+    	//Inputing the System.in in order to take information from user
+    	Scanner in = new Scanner(System.in);
+    	/*In this series of print statements I am grabbing the information
+    	 * needed in order to calculate the total and interest
+    	 */
+    	System.out.print(&quot;Enter Monthly Interest Rate in decimal form:&quot;);
+    	double interestRate = in.nextDouble();
+    	// Also I am applying variable with the double function in order to store the input
+    	double interestRatePercent = interestRate * 100;
+    	
+    	System.out.print(&quot;Enter loan amount:&quot;);
+    	double loanAmount= in.nextDouble();
+    	
+    	System.out.print(&quot;Enter number of payment:&quot;);
+    	double numberOfPayments = in.nextDouble();
+    	// I am beginning the calculations here I start from the top of the fraction in formula
+    	double firstStepTop = Math.pow(1+interestRate,numberOfPayments);
+    	//Using the Math.pow in order raise a part of the equation to another
+    	double secondStepTop = firstStepTop * interestRate ;
+    	// I am now beginning to calculate the bottom half of the fraction
+    	double thirdStepBottom = (1 + interestRate);
+    	
+    	double fourthStepBottom = Math.pow(thirdStepBottom,numberOfPayments) -1 ;
+    	// I am again using the Math.pow function to bring the variable to the power of number of payments
+    	double PMT = loanAmount * (secondStepTop / fourthStepBottom );
+    	// I will get the monthly payment total and use it to solve for the total paid on the loan
+    	double totalPaidBack = PMT * numberOfPayments;
+    	// this series of print statements are majorly for formality to make sure the output looks nice
+        System.out.println(&quot;Loan Summary&quot;);
+        
+        System.out.println(&quot;============&quot;);        
+       
+    	System.out.printf(&quot;Loan Amount:$%,.2f&quot;,loanAmount );
+    	// I use the ,.2f in order to limit the decimal places and add commas to the end product 
+    	System.out.println(&quot;\nMonthly interest rate:&quot;+interestRatePercent + &quot;%&quot;);
+    	
+    	System.out.printf(&quot;Number of payments:%,.2f&quot;,numberOfPayments);
+    	
+    	System.out.printf(&quot;\nMonthly Payment:$%,.2f&quot;,PMT);
+    	
+    	System.out.printf(&quot;\nAmount Paid Back:$%,.2f&quot;,totalPaidBack );
+    	
+    	double interestOnly = totalPaidBack - loanAmount ;
+    	/* Here I did struggle an abnormal amount to find the interest paid purely because I 
+    	assumed that it would be complicated the answer was right in front of me the whole time
+    	I just had to take the principal amount and subtract from the total with interest
+    	*/
+    	System.out.printf(&quot;\nInterest Paid:$%,.2f&quot;,interestOnly );
+    	
+    	
+    	
+    }
+    	
+}	</code></pre>
+        <p><strong>Note:</strong> The original code is preserved as written. Enter the monthly rate as a decimal (for example, 0.01 for 1%).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Remi Teniente | Built with HTML, CSS and JavaScript</p>
+      <a href="projects.html">Projects</a> | <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>

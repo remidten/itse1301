@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Remi Teniente</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a class="logo" href="index.html">RT. / Remi Teniente</a>
+      <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <p class="tag">PROJECTS</p>
+        <h1>My programming and <span class="accent">low-voltage work</span></h1>
+        <p>These are real coding assignments and photos from my field experience.</p>
+        <p><a href="#coding">Jump to coding projects</a> | <a href="#fieldwork">Jump to field photos</a></p>
+      </div>
+    </section>
+
+    <section id="coding">
+      <div class="container">
+        <h2>Java and Python</h2>
+        <div class="card-grid project-grid">
+          <article class="card">
+            <p class="tag">JAVA</p>
+            <h3>Loan Payment Calculator</h3>
+            <p>Uses a loan payment formula to calculate monthly payments, total repayment and interest.</p>
+            <pre><code>double PMT = loanAmount *
+ (secondStepTop / fourthStepBottom);</code></pre>
+            <a href="loan-payment-calculator.html">See project and source code</a>
+          </article>
+          <article class="card">
+            <p class="tag">JAVA</p>
+            <h3>Salary Raise Projection</h3>
+            <p>Uses loops and percentages to show projected salaries after different annual raises.</p>
+            <pre><code>calculateSalary = salary *
+ Math.pow(1 + percent / 100, year);</code></pre>
+            <a href="salary-raise-projection.html">See project and source code</a>
+          </article>
+          <article class="card">
+            <p class="tag">PYTHON</p>
+            <h3>Text Analysis Program</h3>
+            <p>Reads a text file, counts words and uppercase letters, and estimates average words per sentence.</p>
+            <pre><code>words = infile.split()
+period = infile.count('.')</code></pre>
+            <a href="python-text-analysis.html">See project and source code</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="fieldwork">
+      <div class="container">
+        <h2>Low-voltage photo gallery</h2>
+        <p>Some examples of network equipment, cabling and cable pathways that I've photographed at work.</p>
+        <div class="photo-grid">
+          <figure>
+            <a href="assets/img/network-switches.jpg"><img src="assets/img/network-switches.jpg" alt="Network rack with switches and rows of pink patch cables"></a>
+            <figcaption>Network switches and patch cabling</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/img/cable-pathway.jpg"><img src="assets/img/cable-pathway.jpg" alt="Pink and purple cable bundles running down a wall"></a>
+            <figcaption>Organized cable pathways</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/img/rack-cabling.jpg"><img src="assets/img/rack-cabling.jpg" alt="Interior of an equipment rack with routed cables"></a>
+            <figcaption>Inside a network rack</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/img/ethernet-conductors.jpg"><img src="assets/img/ethernet-conductors.jpg" alt="Close-up of exposed Ethernet cable conductors"></a>
+            <figcaption>Ethernet cable preparation</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>Project summary</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Project</th>
+                <th scope="col">Language</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Loan Payment Calculator</td><td>Java</td><td>Source available</td></tr>
+              <tr><td>Salary Raise Projection</td><td>Java</td><td>Source available</td></tr>
+              <tr><td>Text Analysis</td><td>Python</td><td>Source available</td></tr>
+              <tr><td>Personal Portfolio</td><td>HTML, CSS, JavaScript</td><td>Working site</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Remi Teniente | Built with HTML, CSS and JavaScript</p>
+      <a href="projects.html">Projects</a> | <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>

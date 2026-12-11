@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salary Raise Projection | Remi Teniente</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a class="logo" href="index.html">RT. / Remi Teniente</a>
+      <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <p><a href="projects.html#coding">&larr; Back to all projects</a></p>
+        <p class="tag">JAVA PROJECT</p>
+        <h1>Salary Raise Projection</h1>
+        <p>This Java program asks for a salary and displays projections for different raise percentages across several years. Entering zero ends the program.</p>
+        <a class="button" href="projects/java/SalaryProgram.java" download>Download source code</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="container card-grid">
+        <article class="card">
+          <h2>What I practiced</h2>
+          <ul>
+            <li>do-while and while loops</li>
+            <li>Percentage calculations</li>
+            <li>Formatted console output</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Run it on a computer</h2>
+          <p>GitHub Pages can show the program but cannot run Java or Python.</p>
+          <p>Save the source file and use these commands in a terminal:</p>
+          <pre><code>javac SalaryProgram.java
+java SalaryProgram</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>My original code</h2>
+        <p>File: <strong>SalaryProgram.java</strong></p>
+        <pre tabindex="0"><code>//Programmer name: Remi Teniente
+//Program Name: Salary Program
+/*Goal with program: The user should be able to enter their salary in a year
+ * and get the interest from different raises ex. 3%, 4%, and 5%.
+ */
+import java.util.Scanner;
+
+public class SalaryProgram {
+	public static void main(String[] args) {
+//initializing variable
+		double raise;
+		
+		Scanner input = new Scanner(System.in);
+		
+
+		// I am using a do while loop to repeat the process of asking for salary
+		   do {
+			System.out.print(&quot;Enter a salary: &quot;);
+			double salary = input.nextDouble();  
+			if(salary == 0) {
+				System.out.println(&quot;Good Bye!&quot;);
+				break;
+			}
+			int year = 1;
+			double percent = 3;
+			while(year &lt;= 4 &amp;&amp; percent &gt;= 3 &amp;&amp; percent &lt;= 5) {
+			//calculating the percentage salary for the raise
+			year--;
+			double calculateRaise;
+			double calculateSalary;
+			calculateRaise = salary *(Math.pow((1 + percent / 100) , year ));				
+			raise = calculateRaise * (percent / 100);
+		    year++;
+		    calculateSalary = salary *(Math.pow((1 + percent / 100) , year ));
+		    
+			// I used printf statements for format
+			System.out.println(&quot;Raise rate: %&quot; + percent);
+			System.out.print(&quot;Year: &quot; + year);
+			System.out.printf(&quot;, Raise: $%,.2f&quot; , raise);
+			System.out.printf(&quot;, Salary: $%,.2f \n&quot; , calculateSalary);
+		    
+			if(year == 4) {
+			percent++;
+			year = 0;
+			}
+			year++;
+			}			
+
+}while(true);
+}	
+}</code></pre>
+        <p><strong>Note:</strong> The original code is preserved as written.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Remi Teniente | Built with HTML, CSS and JavaScript</p>
+      <a href="projects.html">Projects</a> | <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>

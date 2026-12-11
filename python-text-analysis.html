@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Text Analysis | Remi Teniente</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+ 
+  <header>
+    <div class="container">
+      <a class="logo" href="index.html">RT. / Remi Teniente</a>
+      <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <p><a href="projects.html#coding">&larr; Back to all projects</a></p>
+        <p class="tag">PYTHON PROJECT</p>
+        <h1>Python Text Analysis</h1>
+        <p>This Python script reads text from a file, counts the words and uppercase letters, and tries to estimate the number of words per sentence.</p>
+        <a class="button" href="projects/python/RTLab8.py" download>Download source code</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="container card-grid">
+        <article class="card">
+          <h2>What I practiced</h2>
+          <ul>
+            <li>Reading a text file</li>
+            <li>split() and count() string methods</li>
+            <li>for loops and isupper()</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Run it on a computer</h2>
+          <p>GitHub Pages can show the program but cannot run Java or Python.</p>
+          <p>Save the source file and use these commands in a terminal:</p>
+          <pre><code>python RTLab8.py</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>My original code</h2>
+        <p>File: <strong>RTLab8.py</strong></p>
+        <pre tabindex="0"><code>#Remi Teniente
+textfile= open(&#x27;text.txt&#x27;,&#x27;r&#x27;)
+infile = textfile.read()
+words = infile.split()
+myw = len(words)
+period = infile.count(&#x27;.&#x27;)
+periods = period - 1
+print(&#x27;average words per sentence is:&#x27;,myw/periods)
+count=0
+for letter in infile:
+    if letter.isupper():
+        count+=1
+print(f&#x27;UpperCase amount is {count}&#x27;)
+
+</code></pre>
+        <p><strong>Note:</strong> This original script needs a separate text.txt file to function</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Remi Teniente | Built with HTML, CSS and JavaScript</p>
+      <a href="projects.html">Projects</a> | <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>
